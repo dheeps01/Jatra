@@ -2,7 +2,7 @@
 import sqlite3
 from pathlib import Path
 from typing import Literal
-from verification_ledger import record_event, verify_ledger
+
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, EmailStr
