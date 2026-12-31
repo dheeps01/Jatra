@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JATRA Camera Diagnostic</title>
+  <style>
+    body {
+      background: #101D16;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 25px;
+    }
+
+    video {
+      display: block;
+      width: 90%;
+      max-width: 600px;
+      height: 350px;
+      margin: 25px auto;
+      background: black;
+      object-fit: contain;
+      border: 2px solid #D9A85B;
+      border-radius: 12px;
+    }
+
+    button {
+      padding: 12px 22px;
+      background: #D9A85B;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #status {
+      color: #E5BD80;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>JATRA Camera Diagnostic</h1>
+
+  <button onclick="startCamera()">Start Camera</button>
+
+  <video id="video" autoplay playsinline muted></video>
+
+  <p id="status">Waiting for camera...</p>
+
+  <script>
+    let stream;
+
+    async function startCamera() {
+      const video = document.getElementById("video");
+      const status = document.getElementById("status");
+
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false
+        });
+
+        const track = stream.getVideoTracks()[0];
+
+
+        video.onplaying = () => {
+            status.textContent += "\nVIDEO IS PLAYING!";
+        };
+
+        video.onloadeddata = () => {
+            status.textContent += "\nFIRST VIDEO FRAME LOADED!";
+        };
+
+        video.srcObject = stream;
+
+        await video.play();
+
+        status.textContent =
+            "Stream obtained!\n" +
+            "Track state: " + track.readyState + "\n" +
+            "Track enabled: " + track.enabled + "\n" +
+            "Track muted: " + track.muted + "\n" +
+            "Video dimensions: " +
+            video.videoWidth + " x " + video.videoHeight +
+            "\nVideo paused: " + video.paused +
+            "\nReady state: " + video.readyState;
+
+        
+
+        video.onloadedmetadata = () => {
+          status.textContent +=
+            "\nMetadata loaded: " +
+            video.videoWidth + " x " + video.videoHeight;
+        };
+
+        video.onplaying = () => {
+          status.textContent += "\nVideo playback started!";
+        };
+
+        track.onmute = () => {
+          status.textContent += "\nWARNING: Camera track muted!";
+        };
+
+        track.onunmute = () => {
+          status.textContent += "\nCamera track unmuted!";
+        };
+
+        track.onended = () => {
+          status.textContent += "\nCamera track ended!";
+        };
+
+      } catch (error) {
+        status.textContent =
+          "ERROR: " + error.name + "\n" + error.message;
+      }
+    }
+  </script>
+</body>
+</html>
