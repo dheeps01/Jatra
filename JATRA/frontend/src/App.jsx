@@ -32,7 +32,7 @@ import {
   Store,
 } from "lucide-react";
 
-const API = "http://127.0.0.1:8000";
+const API = "https://jatra-9isf.onrender.com";
 
 const categories = [
   "All Destinations",

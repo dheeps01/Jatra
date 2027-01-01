@@ -9,7 +9,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import { auth } from "../firebase";
 import taraReward from "../assets/tara-reward.png";
 
-const API = "http://127.0.0.1:8000";
+const API = "https://jatra-9isf.onrender.com";
 
 export default function RewardsPage() {
   const [user, setUser] = useState(null);

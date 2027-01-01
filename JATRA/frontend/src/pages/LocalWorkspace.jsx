@@ -24,7 +24,7 @@ import {
     Mail,
 } from "lucide-react";
 
-const API_URL = "http://127.0.0.1:8000/api/vendor-portal";
+const API_URL = "https://jatra-9isf.onrender.com/api/vendor-portal";
 
 const categories = [
     { name: "All", icon: Compass },

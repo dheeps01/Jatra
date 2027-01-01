@@ -16,7 +16,7 @@ import {
   LoaderCircle,
 } from "lucide-react";
 
-const API_URL = "http://127.0.0.1:8000/api/itinerary/recommend";
+const API_URL = "https://jatra-9isf.onrender.com/api/itinerary/recommend";
 
 const interestOptions = [
   { label: "Waterfalls", value: "waterfalls" },

@@ -14,7 +14,7 @@ import {
   LoaderCircle, Store, Backpack
 } from "lucide-react";
 
-const API = "http://127.0.0.1:8000/api/vendor-portal";
+const API = "https://jatra-9isf.onrender.com/api/vendor-portal";
 
 export default function AuthPage() {
   const location = useLocation();
