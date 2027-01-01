@@ -16,6 +16,7 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "https://jatra-6k98gi2xz-dheeps.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -41,7 +42,4 @@ app.include_router(itinerary_router)
 app.include_router(chatbot_router)
 app.include_router(rewards_router)
 app.include_router(workspace_router)
-app.include_router(
-    vendor_portal_router,
-    include_in_schema=True
-)
+app.include_router(vendor_portal_router, include_in_schema=True)
